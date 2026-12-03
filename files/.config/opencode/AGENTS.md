@@ -12,9 +12,6 @@
 - Minimize code comments; code should be self-explanatory through clear naming and structure.
 - Use comments only for inherently complex logic or externally visible documentation.
 
-## Testing
-- Bug fixes must include a regression test that fails before the fix and passes after it, placed in the closest relevant test suite.
-
 ## Design & debugging
 - Avoid heuristic fixes when the failure can be addressed by clearer lifecycle, ownership, or error boundaries.
 - Put state and lifecycle logic in the component that semantically owns it; do not duplicate ownership across layers.
