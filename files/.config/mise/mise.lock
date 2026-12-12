@@ -996,10 +996,10 @@ backend = "npm:@openchamber/web"
 specifiers = ["2.8.2"]
 
 [[tools."npm:@opencode/cli"]]
-version = "2.4.6"
-aube = { path = "locks/npm-opencode-cli/2.4.6~009061c2", digest = "sha256:74babfc7fc91d56cd70df49feb7860a3ca2e5e18d978ef8b28a3b8c78c35ca80" }
+version = "2.5.1"
+aube = { path = "locks/npm-opencode-cli/2.5.1~009061c2", digest = "sha256:cdef6311b7fdb8e470b127393d6702347b03447a48d2e999d5dee4af9aac70e6" }
 backend = "npm:@opencode/cli"
-specifiers = ["2.4.6"]
+specifiers = ["2.5.1"]
 
 [tools."npm:@opencode/cli".options]
 allow_builds = '["@opencode/cli"]'
