@@ -322,51 +322,51 @@ url = "https://github.com/anthropics/claude-code/releases/download/v2.1.346/clau
 url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/866313036"
 
 [[tools.codex]]
-version = "0.174.0"
+version = "0.177.3"
 backend = "aqua:openai/codex"
-specifiers = ["0.174.0"]
+specifiers = ["0.177.3"]
 
 [tools.codex."platforms.linux-arm64"]
-checksum = "sha256:9f1bb312a958178ac3e08a1cadb39a9f1a7eaa8db49de69108e53c4500a5e90a"
+checksum = "sha256:a2cc80cb84f729216d0c52304acb358cde6f0899b15306bbc81e995ecee55002"
 checksum_source = "mise-versions"
-url = "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/830022359"
+url = "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/867711032"
 
 [tools.codex."platforms.linux-arm64-musl"]
-checksum = "sha256:9f1bb312a958178ac3e08a1cadb39a9f1a7eaa8db49de69108e53c4500a5e90a"
+checksum = "sha256:a2cc80cb84f729216d0c52304acb358cde6f0899b15306bbc81e995ecee55002"
 checksum_source = "mise-versions"
-url = "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/830022359"
+url = "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/867711032"
 
 [tools.codex."platforms.linux-x64"]
-checksum = "sha256:c354d08714521549f1b7f68de00c1eceab1672ef621f421e803ba056a7a51013"
+checksum = "sha256:385ad23ba6e5c83fecd3dba8e01f03b1aa3f86d183e0828a0e7af8699f0db850"
 checksum_source = "mise-versions"
-url = "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/830027365"
+url = "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/867717645"
 
 [tools.codex."platforms.linux-x64-musl"]
-checksum = "sha256:c354d08714521549f1b7f68de00c1eceab1672ef621f421e803ba056a7a51013"
+checksum = "sha256:385ad23ba6e5c83fecd3dba8e01f03b1aa3f86d183e0828a0e7af8699f0db850"
 checksum_source = "mise-versions"
-url = "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/830027365"
+url = "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/867717645"
 
 [tools.codex."platforms.macos-arm64"]
-checksum = "sha256:60613f4f92d319ffc3065b8c07bb1339069eaec7b8e29050c69aed1f59224ef5"
+checksum = "sha256:5cd7fc4752b7f9043fcbbf006ebe3bc733c7171ee5cdbf116fd43df1949b9736"
 checksum_source = "mise-versions"
-url = "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/830019825"
+url = "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/867707702"
 
 [tools.codex."platforms.macos-x64"]
-checksum = "sha256:e42d50f29bdc504ea98813f3057a03a56b806b1ad972a389b27bd86a528bfa2b"
+checksum = "sha256:40db519595fe38ed193029cbb00d49234d612f4a661cb53e6678db6d4e93a389"
 checksum_source = "mise-versions"
-url = "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/830024340"
+url = "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/867714356"
 
 [tools.codex."platforms.windows-x64"]
-checksum = "sha256:046e192bf216ee99937a2fbfec376446a1aa3fc4983099e5f7b2f037c76b7bee"
+checksum = "sha256:e3998128143b607e284d83064d700ed927c6993615d0124207054b93928a64db"
 checksum_source = "mise-versions"
-url = "https://github.com/openai/codex/releases/download/rust-v0.174.0/codex-package-x86_64-pc-windows-msvc.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/830025974"
+url = "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-x86_64-pc-windows-msvc.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/867716329"
 
 [[tools.flux2]]
 version = "2.10.2"
