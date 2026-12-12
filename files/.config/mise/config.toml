@@ -1,6 +1,6 @@
 [tools]
 fzf = "0.75.0"
-neovim = "0.12.7"
+neovim = "0.13.0"
 tmux = "3.7c"
 yq = "4.54.3"
 jq = "1.8.2"
