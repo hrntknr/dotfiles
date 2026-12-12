@@ -990,10 +990,10 @@ checksum = "sha256:879421a4c4fc4c77a55c8e12ac1e1dadb3c4d4a52292d89d86a853468ba97
 url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-win-x64.zip"
 
 [[tools."npm:@openchamber/web"]]
-version = "2.8.2"
-aube = { path = "locks/npm-openchamber-web/2.8.2", digest = "sha256:757d5c0f56b4255a6b126c31180e853e69d1eb3e9ed2ffcdac9e7840dbf377ea" }
+version = "2.10.0"
+aube = { path = "locks/npm-openchamber-web/2.10.0", digest = "sha256:11b96db02fca49999235dfa6e198804f3062d0a7fd39498381fb3ff6404a49b8" }
 backend = "npm:@openchamber/web"
-specifiers = ["2.8.2"]
+specifiers = ["2.10.0"]
 
 [[tools."npm:@opencode/cli"]]
 version = "2.4.6"
