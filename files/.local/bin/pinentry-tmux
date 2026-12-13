@@ -1,0 +1,20 @@
+#!/bin/sh
+set -u
+
+pinentry=${PINENTRY_TMUX_PROGRAM:-pinentry-curses}
+
+client=$(tmux list-clients -F '#{client_activity} #{client_name}' 2>/dev/null | sort -n | tail -n 1 | cut -d' ' -f2-)
+if [ -z "$client" ]; then
+  exec "$pinentry" "$@"
+fi
+
+dir=$(mktemp -d)
+trap 'rm -rf "$dir"' EXIT
+trap 'exit 1' INT TERM
+mkfifo "$dir/in" "$dir/out"
+
+tmux display-popup -t "$client" -w 70% -h 40% -E "$pinentry >$dir/out <$dir/in" &
+
+sed -u '/^OPTION ttyname[ =]/d' >"$dir/in" &
+cat "$dir/out" &
+wait
