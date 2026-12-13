@@ -134,6 +134,7 @@ pid_in_sock=$!
 		-e "PINENTRY_TMUX_CALLER=$pid_pinentry_tmux" \
 		-e "PINENTRY_TMUX_STDIN=$PINENTRY_TMUX_STDOUT" \
 		-e "PINENTRY_TMUX_STDOUT=$PINENTRY_TMUX_STDIN" \
+		-B \
 		-w "$DESIRED_WIDTH" \
 		-h "$DESIRED_HEIGHT" \
 		"$0" || true
