@@ -1,28 +1,25 @@
 #!/bin/sh
 set -u
-
 pinentry=${PINENTRY_TMUX_PROGRAM:-pinentry-curses}
-
 client=$(tmux list-clients -F '#{client_activity} #{client_name}' 2>/dev/null | sort -n | tail -n 1 | cut -d' ' -f2-)
 [ -n "$client" ] || exec "$pinentry" "$@"
-
 tmpdir=$(mktemp -d)
 trap 'rm -rf "$tmpdir"' EXIT
 trap 'exit 1' INT TERM
 mkfifo "$tmpdir/in" "$tmpdir/out"
-
 tmux display-popup -t "$client" -w 72 -h 15 -E "tty >$tmpdir/tty; $pinentry >$tmpdir/out <$tmpdir/in" &
-
 n=0
 until [ -s "$tmpdir/tty" ] || [ $n -ge 50 ]; do
   sleep 0.1
   n=$((n + 1))
 done
-
 exec 3<&0
-{
-  printf 'OPTION ttyname=%s\n' "$(cat "$tmpdir/tty" 2>/dev/null)"
-  sed -u '/^OPTION ttyname[ =]/d' <&3
-} >"$tmpdir/in" &
-cat "$tmpdir/out" &
+exec 5<"$tmpdir/out"
+exec 4>"$tmpdir/in"
+IFS= read -r greeting <&5
+printf 'OPTION ttyname=%s\n' "$(cat "$tmpdir/tty" 2>/dev/null)" >&4
+IFS= read -r _discard <&5
+printf '%s\n' "$greeting"
+sed -u '/^OPTION ttyname[ =]/d' <&3 >&4 &
+cat <&5 &
 wait
