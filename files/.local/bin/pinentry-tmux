@@ -13,8 +13,17 @@ trap 'rm -rf "$dir"' EXIT
 trap 'exit 1' INT TERM
 mkfifo "$dir/in" "$dir/out"
 
-tmux display-popup -t "$client" -w 70% -h 40% -E "$pinentry >$dir/out <$dir/in" &
+tmux display-popup -t "$client" -w 70% -h 40% -E "tty >$dir/tty; $pinentry >$dir/out <$dir/in" &
 
-sed -u '/^OPTION ttyname[ =]/d' >"$dir/in" &
+i=0
+while [ ! -s "$dir/tty" ] && [ $i -lt 50 ]; do
+  sleep 0.1
+  i=$((i + 1))
+done
+
+{
+  printf 'OPTION ttyname=%s\n' "$(cat "$dir/tty" 2>/dev/null)"
+  sed -u '/^OPTION ttyname[ =]/d'
+} >"$dir/in" &
 cat "$dir/out" &
 wait
