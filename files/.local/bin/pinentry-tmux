@@ -21,9 +21,10 @@ while [ ! -s "$dir/tty" ] && [ $i -lt 50 ]; do
   i=$((i + 1))
 done
 
+exec 3<&0
 {
   printf 'OPTION ttyname=%s\n' "$(cat "$dir/tty" 2>/dev/null)"
-  sed -u '/^OPTION ttyname[ =]/d'
+  sed -u '/^OPTION ttyname[ =]/d' <&3
 } >"$dir/in" &
 cat "$dir/out" &
 wait
