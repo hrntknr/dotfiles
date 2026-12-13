@@ -4,27 +4,25 @@ set -u
 pinentry=${PINENTRY_TMUX_PROGRAM:-pinentry-curses}
 
 client=$(tmux list-clients -F '#{client_activity} #{client_name}' 2>/dev/null | sort -n | tail -n 1 | cut -d' ' -f2-)
-if [ -z "$client" ]; then
-  exec "$pinentry" "$@"
-fi
+[ -n "$client" ] || exec "$pinentry" "$@"
 
-dir=$(mktemp -d)
-trap 'rm -rf "$dir"' EXIT
+tmpdir=$(mktemp -d)
+trap 'rm -rf "$tmpdir"' EXIT
 trap 'exit 1' INT TERM
-mkfifo "$dir/in" "$dir/out"
+mkfifo "$tmpdir/in" "$tmpdir/out"
 
-tmux display-popup -t "$client" -w 70% -h 40% -E "tty >$dir/tty; $pinentry >$dir/out <$dir/in" &
+tmux display-popup -t "$client" -w 72 -h 15 -E "tty >$tmpdir/tty; $pinentry >$tmpdir/out <$tmpdir/in" &
 
-i=0
-while [ ! -s "$dir/tty" ] && [ $i -lt 50 ]; do
+n=0
+until [ -s "$tmpdir/tty" ] || [ $n -ge 50 ]; do
   sleep 0.1
-  i=$((i + 1))
+  n=$((n + 1))
 done
 
 exec 3<&0
 {
-  printf 'OPTION ttyname=%s\n' "$(cat "$dir/tty" 2>/dev/null)"
+  printf 'OPTION ttyname=%s\n' "$(cat "$tmpdir/tty" 2>/dev/null)"
   sed -u '/^OPTION ttyname[ =]/d' <&3
-} >"$dir/in" &
-cat "$dir/out" &
+} >"$tmpdir/in" &
+cat "$tmpdir/out" &
 wait
