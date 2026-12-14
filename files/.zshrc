@@ -193,11 +193,11 @@ function ignore() {
 }
 
 function ssh-kill() {
-  mux=$(ps aux | grep 'ssh[:]' | tr -s ' ' | cut -d ' ' -f 12 | xargs -n1 basename | sort | fzf --layout=reverse --cycle --tiebreak=index --exact)
+  mux=$(ps aux | grep 'ssh[:].*\[mux\]$' | tr -s ' ' | cut -d ' ' -f 12 | xargs -n1 basename | sort | fzf --layout=reverse --cycle --tiebreak=index --exact)
   if [ -z "$mux" ]; then
     return
   fi
-  ps aux | grep "ssh[:]" | grep "$mux" | tr -s ' ' | cut -d ' ' -f 2 | xargs kill
+  ps aux | grep "ssh[:]" | grep -F "$mux" | tr -s ' ' | cut -d ' ' -f 2 | xargs kill
 }
 
 function ga() { (
