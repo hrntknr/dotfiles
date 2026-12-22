@@ -1,0 +1,55 @@
+name: Mise Install
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: mise install
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Install mise
+        run: curl -fsSL https://mise.run | MISE_INSTALL_PATH="$HOME/.local/bin/mise" sh
+
+      - name: Install changed tools
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.config/mise"
+          cp files/.config/mise/config.toml "$HOME/.config/mise/config.toml"
+          if [ "${{ github.event_name }}" != "pull_request" ] || [ -z "$BASE_SHA" ]; then
+            "$HOME/.local/bin/mise" install -y
+            exit 0
+          fi
+          specs=()
+          while IFS='=' read -r name ver; do
+            name="$(echo "$name" | tr -d '"' | xargs)"
+            ver="$(echo "$ver" | tr -d '"' | xargs)"
+            if [ -n "$name" ] && [ -n "$ver" ]; then
+              specs+=("$name@$ver")
+            fi
+          done < <(git diff "$BASE_SHA...HEAD" -- files/.config/mise/config.toml \
+            | grep -E '^\+' | grep -vE '^\+\+\+' | sed -E 's/^\+//' \
+            | grep -E '^[[:space:]]*"?[^"=]+"?[[:space:]]*=' || true)
+          if [ "${#specs[@]}" -eq 0 ]; then
+            if git diff --quiet "$BASE_SHA...HEAD" -- files/.config/mise/config.toml; then
+              echo "mise config unchanged, nothing to install"
+              exit 0
+            fi
+            echo "could not parse changed tools, installing all tools"
+            "$HOME/.local/bin/mise" install -y
+            exit 0
+          fi
+          echo "installing: ${specs[*]}"
+          "$HOME/.local/bin/mise" install -y "${specs[@]}"
