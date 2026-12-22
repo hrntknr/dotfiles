@@ -312,7 +312,7 @@ function setup_mise_tools {
       export GITHUB_TOKEN="$github_token"
     fi
 
-    "$mise_bin" install -y -C "$HOME"
+    "$mise_bin" install -y -C "$HOME" || exit 1
     "$mise_bin" cache clear -y -C "$HOME"
   )
 }
@@ -320,7 +320,7 @@ function setup_mise_tools {
 setup_mise
 
 if [ "$skip_mise" -eq 0 ]; then
-  setup_mise_tools
+  setup_mise_tools || exit 1
 fi
 
 merge_json_configs files
