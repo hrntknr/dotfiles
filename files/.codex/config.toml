@@ -1,12 +1,5 @@
 approval_policy = "never"
 sandbox_mode = "workspace-write"
-model = "gpt-5.5"
-model_reasoning_effort = "medium"
-service_tier = "default"
-suppress_unstable_features_warning = true
-
-[features]
-multi_agent = true
 
 [sandbox_workspace_write]
 network_access = true
