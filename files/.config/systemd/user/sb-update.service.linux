@@ -1,6 +1,0 @@
-[Unit]
-Description=Update sb container image
-
-[Service]
-Type=oneshot
-ExecStart=zsh -lc %h/.local/bin/sb-update
